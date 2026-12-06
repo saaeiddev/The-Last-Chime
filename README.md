@@ -2,6 +2,8 @@
 
 **A 2D fantasy platform-adventure set in the world of Auralis.**
 
+> **[▶ Play The Last Chime Online](https://saaeiddev.github.io/The-Last-Chime/)**
+
 Travel alongside Tavi and the hovering companion Mote, explore forgotten places, master magical movement abilities, and awaken the Dawn Chime to silence the Hush.
 
 **Created by AMIR SAEID DEHGHAN**
