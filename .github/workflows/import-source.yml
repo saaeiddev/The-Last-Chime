@@ -1,0 +1,47 @@
+name: Import The Last Chime sources
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download and extract game archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://d2ol7oe51mr4n9.cloudfront.net/user_3L2HUTTUyimZBVRyuJqmU0G0PBs/953a8362-4e87-4aed-887c-6cb40a2661b2.zip" \
+            --output /tmp/the-last-chime.zip
+          mkdir -p /tmp/the-last-chime
+          unzip -q /tmp/the-last-chime.zip -d /tmp/the-last-chime
+          test -f /tmp/the-last-chime/index.html
+          test -d /tmp/the-last-chime/src
+          test -d /tmp/the-last-chime/assets
+          rsync -a /tmp/the-last-chime/ ./
+          echo "Imported $(find . -type f -not -path './.git/*' | wc -l) files."
+
+      - name: Commit all game files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import The Last Chime game source and assets"
+          git push origin HEAD:main
